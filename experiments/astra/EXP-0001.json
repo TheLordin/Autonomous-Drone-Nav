@@ -1,0 +1,106 @@
+{
+  "experiment_id": "EXP-0001",
+  "created_by": "astra",
+  "project": "eloq",
+  "status": "completed",
+  "mode": "simulation",
+  "title": "Visual-to-locomotion pathway probe",
+
+  "goal": "Identify candidate routes connecting a selected visual input region to downstream locomotion-related regions.",
+
+  "dataset": {
+    "organism": "drosophila",
+    "source": "connectome_import",
+    "version": "local-dev-001",
+    "immutable": true
+  },
+
+  "workspace": {
+    "branch": "experiment/visual-locomotion-001",
+    "parent": "main",
+    "circuit_lens": "visual_to_locomotion",
+    "simulation_model": "weighted_graph_propagation"
+  },
+
+  "input": {
+    "stimulus_type": "synthetic_visual_activation",
+    "stimulated_nodes": 48,
+    "duration_ms": 120
+  },
+
+  "astra_plan": [
+    "Locate the selected visual input population.",
+    "Trace downstream connectivity.",
+    "Rank candidate paths by connectivity weight.",
+    "Extract the highest scoring subgraph.",
+    "Run weighted propagation through the isolated circuit.",
+    "Measure downstream activation.",
+    "Generate follow-up interventions."
+  ],
+
+  "candidate_circuit": {
+    "nodes": 184,
+    "edges": 913,
+    "regions_crossed": 5,
+    "candidate_paths": 7
+  },
+
+  "simulation": {
+    "seed": 42018,
+    "steps": 64,
+    "activated_nodes": 137,
+    "peak_parallel_activation": 41,
+    "downstream_regions_reached": 3
+  },
+
+  "observations": [
+    {
+      "type": "simulation",
+      "message": "Activity remained concentrated inside two candidate branches before converging on downstream locomotion-associated nodes."
+    },
+    {
+      "type": "simulation",
+      "message": "One branch produced substantially stronger simulated downstream propagation than the remaining candidate routes."
+    },
+    {
+      "type": "inference",
+      "message": "The highest-scoring branch is worth targeted intervention testing."
+    }
+  ],
+
+  "hypothesis": {
+    "id": "HYP-0001",
+    "status": "open",
+    "claim": "A subset of the currently isolated visual pathway may provide a structurally strong route toward downstream locomotion circuitry.",
+    "confidence": 0.61,
+    "classification": "hypothesis",
+    "biological_claim": false
+  },
+
+  "next_actions": [
+    {
+      "action": "virtual_lesion",
+      "target": "candidate_branch_01",
+      "priority": 1
+    },
+    {
+      "action": "rerun_simulation",
+      "target": "remaining_graph",
+      "priority": 2
+    },
+    {
+      "action": "alternative_path_search",
+      "target": "locomotion_output_region",
+      "priority": 3
+    }
+  ],
+
+  "provenance": {
+    "dataset_values": "imported",
+    "activity": "simulated",
+    "interpretation": "astra_inference",
+    "hypothesis": "unverified"
+  },
+
+  "note": "This file records a simulated Eloq experiment. Results are not biological proof and should not be represented as experimentally verified neuroscience."
+}
